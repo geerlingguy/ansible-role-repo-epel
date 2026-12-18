@@ -12,7 +12,9 @@
   until: result is succeeded
   retries: 5
   delay: 10
-  when: not epel_repofile_result.stat.exists
+  when:
+    - not epel_repofile_result.stat.exists
+    - "'://' in epel_repo_url"
   ignore_errors: "{{ ansible_check_mode }}"
 
 - name: Install EPEL repo.
