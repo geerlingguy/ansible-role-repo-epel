@@ -31,6 +31,22 @@ None.
       roles:
         - geerlingguy.repo-epel
 
+### For AlmaLinux
+
+AlmaLinux [officially provides](https://wiki.almalinux.org/repos/Extras) the
+`epel-release` package. Without Ansible, it can be enabled by running
+`dnf install epel-release`. To use this role with AlmaLinux, configure
+`epel_repo_url` like this:
+
+    - hosts: alma_servers
+      roles:
+        - role: geerlingguy.repo-epel
+          vars:
+            epel_repo_url: epel-release
+
+When the value of `epel_repo_url` does not contain a URI scheme, the step to
+add a GPG key will be skipped.
+
 ## License
 
 MIT / BSD
